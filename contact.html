@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debela Kebede - Contact</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            emailjs.init("w5b2bnHs3rK0I34JU");
+        })();
+    </script>
+    <style>
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: -400px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 400px;
+            z-index: 10000;
+            transition: right 0.3s ease;
+        }
+        
+        .notification.show {
+            right: 20px;
+        }
+        
+        .notification-success {
+            border-left: 4px solid #56d364;
+        }
+        
+        .notification-success i:first-child {
+            color: #56d364;
+            font-size: 20px;
+        }
+        
+        .notification-error {
+            border-left: 4px solid #ff7b72;
+        }
+        
+        .notification-error i:first-child {
+            color: #ff7b72;
+            font-size: 20px;
+        }
+        
+        .notification span {
+            flex: 1;
+            color: var(--text-primary);
+            font-size: 14px;
+            white-space: pre-line;
+        }
+        
+        .notification-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+        
+        .notification-close:hover {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="profile">
+            <img src="images/profile-photo.jpg" alt="Debela Kebede" class="profile-photo">
+            <h3>Debela Kebede</h3>
+            <p class="profile-title" data-translate="Software Engineer | Architecting Intelligent Solutions">Software Engineer | Architecting Intelligent Solutions</p>
+        </div>
+        
+        <div class="quick-command">
+            <i class="fas fa-search"></i>
+            <span data-translate="Quick Command...">Quick Command...</span>
+            <kbd>⌘K</kbd>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> <span data-translate="Home">Home</span></a></li>
+            <li><a href="about.html"><i class="fas fa-user"></i> <span data-translate="About">About</span></a></li>
+            <li><a href="main.html"><i class="fas fa-code"></i> <span data-translate="Main">Main</span></a></li>
+            <li><a href="projects.html"><i class="fas fa-folder"></i> <span data-translate="Projects">Projects</span></a></li>
+            <li><a href="certificates.html"><i class="fas fa-certificate"></i> <span data-translate="Certificates">Certificates</span></a></li>
+            <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> <span data-translate="Contact">Contact</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="https://github.com/Debela-Kebede" target="_blank" class="btn-icon" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/debela-kebede-52084b399/" target="_blank" class="btn-icon" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://t.me/NoMoreFT" target="_blank" class="btn-icon" aria-label="Telegram">
+                <i class="fab fa-telegram"></i>
+            </a>
+            <a href="mailto:debsakiya@gmail.com" class="btn-icon" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+
+        <div class="view-cv-bottom">
+            <button class="btn-secondary" data-translate="View CV">View CV</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="content-header">
+            <div class="breadcrumb">
+                <span>06</span> — CONNECT
+            </div>
+            <h1>Get In Touch</h1>
+        </header>
+
+        <!-- Contact Content -->
+        <div class="contact-layout">
+            <!-- Contact Information -->
+            <div class="contact-info-section">
+                <section class="card">
+                    <div class="card-header">
+                        <i class="fas fa-address-card icon-blue"></i>
+                        <h2>CONTACT INFORMATION</h2>
+                    </div>
+                    <div class="card-content">
+                        <p class="contact-intro">
+                            I'm always interested in hearing about new projects, opportunities, or just having a chat 
+                            about technology. Feel free to reach out through any of the channels below.
+                        </p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-detail-item">
+                                <div class="contact-detail-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-detail-info">
+                                    <h4>Email</h4>
+                                    <a href="mailto:debsakiya@gmail.com">debsakiya@gmail.com</a>
+                                    <p class="response-time"><i class="fas fa-clock"></i> Responds within 24 hours</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="contact-detail-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-detail-info">
+                                    <h4>Phone</h4>
+                                    <a href="tel:+251954549976">+251 95 454 9976</a>
+                                    <p class="response-time"><i class="fas fa-clock"></i> Available 9 AM - 6 PM EAT</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="contact-detail-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-detail-info">
+                                    <h4>Location</h4>
+                                    <p>Haramaya, Oromia, Ethiopia</p>
+                                    <p class="response-time"><i class="fas fa-globe"></i> Open to remote work</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-header">
+                        <i class="fas fa-share-alt icon-green"></i>
+                        <h2 data-translate="SOCIAL LINKS">SOCIAL LINKS</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="social-links-grid">
+                            <a href="https://github.com/Debela-Kebede" target="_blank" class="social-link-card">
+                                <i class="fab fa-github"></i>
+                                <div>
+                                    <h4>GitHub</h4>
+                                    <p>@Debela-Kebede</p>
+                                </div>
+                            </a>
+                            <a href="https://www.linkedin.com/in/debela-kebede-52084b399/" target="_blank" class="social-link-card">
+                                <i class="fab fa-linkedin"></i>
+                                <div>
+                                    <h4>LinkedIn</h4>
+                                    <p>Debela Kebede</p>
+                                </div>
+                            </a>
+                            <a href="https://t.me/NoMoreFT" target="_blank" class="social-link-card">
+                                <i class="fab fa-telegram"></i>
+                                <div>
+                                    <h4>Telegram</h4>
+                                    <p>@NoMoreFT</p>
+                                </div>
+                            </a>
+                            <a href="https://stackoverflow.com/users/yourid" target="_blank" class="social-link-card">
+                                <i class="fab fa-stack-overflow"></i>
+                                <div>
+                                    <h4>Stack Overflow</h4>
+                                    <p>debela-kebede</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-header">
+                        <i class="fas fa-briefcase icon-purple"></i>
+                        <h2 data-translate="AVAILABILITY">AVAILABILITY</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="availability-status">
+                            <div class="status-indicator">
+                                <span class="status-dot available"></span>
+                                <span class="status-text" data-translate="Available for Freelance">Available for Freelance</span>
+                            </div>
+                            <div class="status-indicator">
+                                <span class="status-dot available"></span>
+                                <span class="status-text" data-translate="Open to Full-time Opportunities">Open to Full-time Opportunities</span>
+                            </div>
+                            <div class="status-indicator">
+                                <span class="status-dot available"></span>
+                                <span class="status-text" data-translate="Available for Consulting">Available for Consulting</span>
+                            </div>
+                        </div>
+                        <div class="availability-note">
+                            <p><i class="fas fa-info-circle"></i> Currently accepting new projects starting from November 2026</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-section">
+                <section class="card">
+                    <div class="card-header">
+                        <i class="fas fa-paper-plane icon-orange"></i>
+                        <h2>SEND A MESSAGE</h2>
+                    </div>
+                    <div class="card-content">
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Full Name <span class="required">*</span></label>
+                                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address <span class="required">*</span></label>
+                                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+251 91 234 5678">
+                                </div>
+                                <div class="form-group">
+                                    <label for="subject">Subject <span class="required">*</span></label>
+                                    <select id="subject" name="subject" required>
+                                        <option value="">Select a subject</option>
+                                        <option value="project">Project Inquiry</option>
+                                        <option value="job">Job Opportunity</option>
+                                        <option value="freelance">Freelance Work</option>
+                                        <option value="consulting">Consulting</option>
+                                        <option value="collaboration">Collaboration</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="company">Company / Organization</label>
+                                <input type="text" id="company" name="company" placeholder="Your Company Name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Message <span class="required">*</span></label>
+                                <textarea id="message" name="message" rows="8" placeholder="Tell me about your project or inquiry..." required></textarea>
+                                <span class="character-count">0 / 500</span>
+                            </div>
+
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="newsletter" id="newsletter">
+                                    <span>Subscribe to my newsletter for updates on new projects and articles</span>
+                                </label>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Send Message</span>
+                                </button>
+                                <button type="reset" class="btn-secondary">
+                                    <i class="fas fa-redo"></i>
+                                    <span>Reset Form</span>
+                                </button>
+                            </div>
+
+                            <p class="form-note">
+                                <i class="fas fa-lock"></i> Your information is secure and will never be shared with third parties.
+                            </p>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Response Time Card -->
+                <div class="response-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Quick Response Time</h4>
+                    <p>I typically respond to all inquiries within 24-48 hours. For urgent matters, please call directly.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Navigation -->
+        <footer class="content-footer">
+            <a href="certificates.html" class="btn-nav"><i class="fas fa-chevron-left"></i></a>
+            <span class="page-indicator">06 / 06 • Contact</span>
+            <button class="btn-nav" disabled><i class="fas fa-chevron-right"></i></button>
+        </footer>
+    </main>
+
+    <!-- Particles Background -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <script src="particles.js"></script>
+    <script src="script.js"></script>
+    <script src="advanced.js"></script>
+    <script src="contact.js"></script>
+    <script src="pixelated-display.js"></script>
+    <script src="theme-switcher.js"></script>
+    <script src="language-switcher.js"></script>
+</body>
+</html>

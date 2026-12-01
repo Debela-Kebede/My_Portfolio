@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debela Kebede - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="profile">
+            <img src="images/profile-photo.jpg" alt="Debela Kebede" class="profile-photo">
+            <h3>Debela Kebede</h3>
+            <p class="profile-title" data-translate="Software Engineer | Architecting Intelligent Solutions">Software Engineer | Architecting Intelligent Solutions</p>
+        </div>
+        
+        <div class="quick-command">
+            <i class="fas fa-search"></i>
+            <span data-translate="Quick Command...">Quick Command...</span>
+            <kbd>⌘K</kbd>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active"><i class="fas fa-home"></i> <span data-translate="Home">Home</span></a></li>
+            <li><a href="about.html"><i class="fas fa-user"></i> <span data-translate="About">About</span></a></li>
+            <li><a href="main.html"><i class="fas fa-code"></i> <span data-translate="Main">Main</span></a></li>
+            <li><a href="projects.html"><i class="fas fa-folder"></i> <span data-translate="Projects">Projects</span></a></li>
+            <li><a href="certificates.html"><i class="fas fa-certificate"></i> <span data-translate="Certificates">Certificates</span></a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="Contact">Contact</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="https://github.com/Debela-Kebede" target="_blank" class="btn-icon" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/debela-kebede-52084b399/" target="_blank" class="btn-icon" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://t.me/NoMoreFT" target="_blank" class="btn-icon" aria-label="Telegram">
+                <i class="fab fa-telegram"></i>
+            </a>
+            <a href="mailto:debsakiya@gmail.com" class="btn-icon" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+
+        <div class="view-cv-bottom">
+            <button class="btn-secondary" data-translate="View CV">View CV</button>
+        </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <p class="hero-greeting" data-translate="Hello, I'm">Hello, I'm</p>
+                <h1 class="hero-name">Debela Kebede</h1>
+                <h2 class="hero-title" data-translate="Software Engineer | Architecting Intelligent Solutions">Software Engineer | Architecting Intelligent Solutions</h2>
+                <p class="hero-description" data-translate="Passionate about building scalable web applications and solving complex problems through innovative software solutions.">
+                    Passionate about building scalable web applications and solving complex problems 
+                    through innovative software solutions.
+                </p>
+                <div class="hero-buttons">
+                    <a href="projects.html" class="btn-primary">
+                        <i class="fas fa-folder"></i>
+                        <span data-translate="View My Work">View My Work</span>
+                    </a>
+                    <a href="contact.html" class="btn-secondary">
+                        <i class="fas fa-envelope"></i>
+                        <span data-translate="Get In Touch">Get In Touch</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-code"></i>
+                        <span class="stat-number">6+</span>
+                        <span class="stat-label" data-translate="Projects">Projects</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label" data-translate="Experiences">Experiences</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-certificate"></i>
+                        <span class="stat-number">8+</span>
+                        <span class="stat-label" data-translate="Certificates">Certificates</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-profile-container">
+                    <img src="images/profile-hero.jpg" alt="Debela Kebede" class="hero-profile-photo">
+                </div>
+            </div>
+        </section>
+
+        <!-- Clock Widget Section -->
+        <section class="clock-widget-section">
+            <div class="clock-widget-card">
+                <div class="clock-header">
+                    <p class="clock-greeting" id="clockGreeting">Today is Monday, November 9, 2026. 😊</p>
+                </div>
+                <div class="clock-content">
+                    <div class="clock-info">
+                        <h2 class="digital-time" id="digitalTime">10:12 AM</h2>
+                        <p class="clock-location">Deder, Ethiopia</p>
+                        <p class="clock-timezone">Today, +0hrs</p>
+                    </div>
+                    <div class="analog-clock">
+                        <div class="clock-face">
+                            <div class="clock-hand hour-hand" id="hourHand"></div>
+                            <div class="clock-hand minute-hand" id="minuteHand"></div>
+                            <div class="clock-hand second-hand" id="secondHand"></div>
+                            <div class="clock-center"></div>
+                            <div class="clock-numbers">
+                                <span style="--i:1">1</span>
+                                <span style="--i:2">2</span>
+                                <span style="--i:3">3</span>
+                                <span style="--i:4">4</span>
+                                <span style="--i:5">5</span>
+                                <span style="--i:6">6</span>
+                                <span style="--i:7">7</span>
+                                <span style="--i:8">8</span>
+                                <span style="--i:9">9</span>
+                                <span style="--i:10">10</span>
+                                <span style="--i:11">11</span>
+                                <span style="--i:12">12</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Links Section -->
+        <section class="quick-links-section">
+            <h2 data-translate="Quick Navigation">Quick Navigation</h2>
+            <div class="quick-links-grid">
+                <a href="about.html" class="quick-link-card">
+                    <i class="fas fa-user"></i>
+                    <h3 data-translate="About Me">About Me</h3>
+                    <p data-translate="Learn about my background and experience">Learn about my background and experience</p>
+                </a>
+                <a href="main.html" class="quick-link-card">
+                    <i class="fas fa-code"></i>
+                    <h3 data-translate="Skills">Skills</h3>
+                    <p data-translate="Explore my technical expertise">Explore my technical expertise</p>
+                </a>
+                <a href="projects.html" class="quick-link-card">
+                    <i class="fas fa-folder"></i>
+                    <h3 data-translate="Projects">Projects</h3>
+                    <p data-translate="View my featured work">View my featured work</p>
+                </a>
+                <a href="certificates.html" class="quick-link-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3 data-translate="Certificates">Certificates</h3>
+                    <p data-translate="See my achievements">See my achievements</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer Navigation -->
+        <footer class="content-footer">
+            <button class="btn-nav" disabled><i class="fas fa-chevron-left"></i></button>
+            <span class="page-indicator">01 / 06 • Home</span>
+            <a href="about.html" class="btn-nav"><i class="fas fa-chevron-right"></i></a>
+        </footer>
+    </main>
+
+    <!-- Particles Background -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <script src="particles.js"></script>
+    <script src="script.js"></script>
+    <script src="advanced.js"></script>
+    <script src="pixelated-display.js"></script>
+    <script src="theme-switcher.js"></script>
+    <script src="language-switcher.js"></script>
+    <script src="clock.js"></script>
+</body>
+</html>
