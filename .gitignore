@@ -32,6 +32,7 @@ yarn-error.log*
 
 # Node modules (if you add npm packages later)
 node_modules/
+.wrangler/
 
 # Build outputs (if you add build process)
 dist/

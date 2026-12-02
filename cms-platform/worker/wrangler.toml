@@ -1,0 +1,22 @@
+name = "remote-website-cms-api"
+main = "src/index.js"
+compatibility_date = "2025-02-01"
+
+[vars]
+# Lock admin access strictly to your GitHub username
+ALLOWED_GITHUB_USERNAME = "Debela-Kebede"
+# Comma-separated allowed origins for the separate Admin web app
+ADMIN_ORIGIN = "http://localhost:8788,https://bb3857fe.portfolio-admin-a03.pages.dev"
+# Comma-separated allowed origins for public sites ("*" allows any public site to read published config)
+PUBLIC_ORIGINS = "*"
+DEFAULT_SITE_SLUG = "portfolio"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "remote_cms_db"
+database_id = "ecbe51d4-61e0-4a0f-89ad-ab681d817f11"
+
+# Configure these via `wrangler secret put <NAME>`:
+# - GITHUB_CLIENT_ID
+# - GITHUB_CLIENT_SECRET
+# - SESSION_SECRET  (32+ random characters used for HMAC signing and AES-256-GCM token encryption)

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remote Website Control Center</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" data-name="vs/editor/editor.main" href="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/editor/editor.main.min.css">
+</head>
+<body>
+  <!-- Auth Gate -->
+  <section id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="login-badge"><i class="fas fa-shield-halved"></i> Private Admin Console</div>
+      <h1>Remote Website Control Center</h1>
+      <p class="muted">
+        Sign in with your authorized GitHub account to manage live content, theme design,
+        source files, backups, and Cloudflare deployments.
+      </p>
+
+      <div class="form-group">
+        <label for="apiUrlInput">Worker API URL</label>
+        <div class="inline-input">
+          <input id="apiUrlInput" type="url" placeholder="https://remote-website-cms-api.workers.dev">
+          <button id="saveApiUrlBtn" class="btn btn-secondary" type="button">Save URL</button>
+        </div>
+        <small class="hint">Defaults to <code>config.js</code>. You can override it here for testing.</small>
+      </div>
+
+      <button id="githubLoginBtn" class="btn btn-primary btn-lg" type="button">
+        <i class="fab fa-github"></i> Sign in with GitHub
+      </button>
+      <p id="loginError" class="error-banner hidden"></p>
+    </div>
+  </section>
+
+  <!-- Main Admin App -->
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <i class="fas fa-cloud"></i>
+          <span>CloudCMS</span>
+        </div>
+        <select id="siteSelector" class="site-select" aria-label="Select website"></select>
+        <button id="openAddSiteBtn" class="btn btn-secondary btn-sm" type="button">
+          <i class="fas fa-plus"></i> Add Site
+        </button>
+        <a id="openPublicSiteLink" class="btn btn-ghost btn-sm hidden" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-arrow-up-right-from-square"></i> Visit Live Site
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <span id="liveVersionBadge" class="version-pill">v1</span>
+        <button id="saveDraftBtn" class="btn btn-secondary btn-sm" type="button">
+          <i class="fas fa-floppy-disk"></i> Save Draft
+        </button>
+        <button id="publishLiveBtn" class="btn btn-success btn-sm" type="button">
+          <i class="fas fa-bolt"></i> Publish Live
+        </button>
+        <div class="user-chip">
+          <img id="userAvatar" src="" alt="" class="avatar">
+          <span id="userLogin">admin</span>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button" title="Sign out">
+            <i class="fas fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabbar">
+      <button class="tab-btn active" data-tab="contentTab"><i class="fas fa-sliders"></i> Live Content &amp; Design</button>
+      <button class="tab-btn" data-tab="codeEditorTab"><i class="fas fa-file-code"></i> Code Editor</button>
+      <button class="tab-btn" data-tab="filesTab"><i class="fas fa-code"></i> Source Code &amp; Files</button>
+      <button class="tab-btn" data-tab="backupsTab"><i class="fas fa-clock-rotate-left"></i> Backups &amp; Deployments</button>
+      <button class="tab-btn" data-tab="settingsTab"><i class="fas fa-gear"></i> Site Settings &amp; Audit</button>
+    </nav>
+
+    <main class="workspace">
+      <!-- TAB 1: Live Content & Design -->
+      <section id="contentTab" class="tab-panel active">
+        <div class="panel-grid">
+          <div class="card">
+            <h2><i class="fas fa-bullhorn"></i> Site Status &amp; Announcement Banner</h2>
+            <div class="form-row">
+              <label class="toggle-label">
+                <input type="checkbox" id="cfgMaintenanceMode">
+                <span>Enable Maintenance Mode (shows maintenance overlay on public site)</span>
+              </label>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="cfgMaintenanceTitle">Maintenance Title</label>
+                <input id="cfgMaintenanceTitle" type="text">
+              </div>
+              <div class="form-group">
+                <label for="cfgMaintenanceMessage">Maintenance Message</label>
+                <input id="cfgMaintenanceMessage" type="text">
+              </div>
+            </div>
+            <hr class="divider">
+            <div class="form-row">
+              <label class="toggle-label">
+                <input type="checkbox" id="cfgBannerEnabled">
+                <span>Show Top Announcement Banner</span>
+              </label>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="cfgBannerText">Banner Text</label>
+                <input id="cfgBannerText" type="text" placeholder="Available for new software projects!">
+              </div>
+              <div class="form-group">
+                <label for="cfgBannerLinkText">Link Label</label>
+                <input id="cfgBannerLinkText" type="text" placeholder="Contact me">
+              </div>
+              <div class="form-group">
+                <label for="cfgBannerLinkUrl">Link URL</label>
+                <input id="cfgBannerLinkUrl" type="text" placeholder="contact.html">
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2><i class="fas fa-user-astronaut"></i> Profile &amp; Contact Links</h2>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="cfgProfileName">Display Name</label>
+                <input id="cfgProfileName" type="text">
+              </div>
+              <div class="form-group">
+                <label for="cfgProfileTitle">Headline / Role</label>
+                <input id="cfgProfileTitle" type="text">
+              </div>
+              <div class="form-group">
+                <label for="cfgProfilePhoto">Sidebar Photo URL</label>
+                <input id="cfgProfilePhoto" type="text">
+              </div>
+              <div class="form-group">
+                <label for="cfgHeroPhoto">Hero Photo URL</label>
+                <input id="cfgHeroPhoto" type="text">
+              </div>
+              <div class="form-group">
+                <label for="cfgEmail">Email</label>
+                <input id="cfgEmail" type="email">
+              </div>
+              <div class="form-group">
+                <label for="cfgCvUrl">CV / Resume URL (optional)</label>
+                <input id="cfgCvUrl" type="text" placeholder="https://...">
+              </div>
+              <div class="form-group">
+                <label for="cfgGithubUrl">GitHub URL</label>
+                <input id="cfgGithubUrl" type="url">
+              </div>
+              <div class="form-group">
+                <label for="cfgLinkedinUrl">LinkedIn URL</label>
+                <input id="cfgLinkedinUrl" type="url">
+              </div>
+              <div class="form-group">
+                <label for="cfgTelegramUrl">Telegram URL</label>
+                <input id="cfgTelegramUrl" type="url">
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2><i class="fas fa-house"></i> Home Hero Section</h2>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="cfgHeroGreeting">Greeting</label>
+                <input id="cfgHeroGreeting" type="text">
+              </div>
+              <div class="form-group">
+                <label for="cfgHeroName">Hero Name</label>
+                <input id="cfgHeroName" type="text">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cfgHeroTitle">Hero Subtitle</label>
+              <input id="cfgHeroTitle" type="text">
+            </div>
+            <div class="form-group">
+              <label for="cfgHeroDescription">Hero Description</label>
+              <textarea id="cfgHeroDescription" rows="3"></textarea>
+            </div>
+            <div class="section-header">
+              <h3>Hero Stats</h3>
+              <button id="addStatBtn" class="btn btn-secondary btn-sm" type="button"><i class="fas fa-plus"></i> Add Stat</button>
+            </div>
+            <div id="statsList" class="repeat-list"></div>
+          </div>
+
+          <div class="card">
+            <h2><i class="fas fa-palette"></i> Theme Colors &amp; Live Custom CSS</h2>
+            <div class="color-grid">
+              <div class="form-group"><label for="cfgBgPrimary">Primary BG</label><input id="cfgBgPrimary" type="color"></div>
+              <div class="form-group"><label for="cfgBgSecondary">Secondary BG</label><input id="cfgBgSecondary" type="color"></div>
+              <div class="form-group"><label for="cfgTextPrimary">Text Primary</label><input id="cfgTextPrimary" type="color"></div>
+              <div class="form-group"><label for="cfgAccentBlue">Accent Blue</label><input id="cfgAccentBlue" type="color"></div>
+              <div class="form-group"><label for="cfgAccentPurple">Accent Purple</label><input id="cfgAccentPurple" type="color"></div>
+              <div class="form-group"><label for="cfgAccentGreen">Accent Green</label><input id="cfgAccentGreen" type="color"></div>
+            </div>
+            <div class="form-group">
+              <label for="cfgCustomCss">Live Custom CSS (injected immediately on public site)</label>
+              <textarea id="cfgCustomCss" rows="5" class="code-input" placeholder="/* Example: .hero-name { letter-spacing: 2px; } */"></textarea>
+            </div>
+          </div>
+
+          <div class="card full-span">
+            <div class="section-header">
+              <div>
+                <h2><i class="fas fa-folder-open"></i> Projects Manager</h2>
+                <label class="toggle-label">
+                  <input type="checkbox" id="cfgProjectsOverride">
+                  <span>Replace static projects on <code>projects.html</code> with this live list</span>
+                </label>
+              </div>
+              <button id="addProjectBtn" class="btn btn-secondary btn-sm" type="button"><i class="fas fa-plus"></i> Add Project</button>
+            </div>
+            <div id="projectsList" class="repeat-list"></div>
+          </div>
+
+          <div class="card full-span">
+            <div class="section-header">
+              <div>
+                <h2><i class="fas fa-certificate"></i> Certificates Manager</h2>
+                <label class="toggle-label">
+                  <input type="checkbox" id="cfgCertsOverride">
+                  <span>Replace static certificates on <code>certificates.html</code> with this live list</span>
+                </label>
+              </div>
+              <button id="addCertBtn" class="btn btn-secondary btn-sm" type="button"><i class="fas fa-plus"></i> Add Certificate</button>
+            </div>
+            <div id="certsList" class="repeat-list"></div>
+          </div>
+
+          <div class="card full-span">
+            <div class="section-header">
+              <h2><i class="fas fa-brackets-curly"></i> Raw JSON Configuration</h2>
+              <button id="applyRawJsonBtn" class="btn btn-secondary btn-sm" type="button">Apply Raw JSON to Form</button>
+            </div>
+            <textarea id="rawConfigJson" rows="12" class="code-input"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Advanced Code Editor -->
+      <section id="codeEditorTab" class="tab-panel">
+        <div class="code-editor-layout">
+          <aside class="code-file-explorer">
+            <div class="explorer-header">
+              <h3><i class="fas fa-folder-tree"></i> File Explorer</h3>
+              <div class="explorer-actions">
+                <button id="codeRefreshTreeBtn" class="btn-icon" type="button" title="Refresh"><i class="fas fa-rotate"></i></button>
+                <button id="codeNewFileBtn" class="btn-icon" type="button" title="New File"><i class="fas fa-file-plus"></i></button>
+                <button id="codeNewFolderBtn" class="btn-icon" type="button" title="New Folder"><i class="fas fa-folder-plus"></i></button>
+              </div>
+            </div>
+            <input id="codeFileFilter" type="search" placeholder="Search files..." class="file-search">
+            <div id="codeFileTree" class="file-tree-container"></div>
+          </aside>
+
+          <div class="code-editor-main">
+            <div class="editor-tabs">
+              <div id="editorTabsContainer" class="tabs-container">
+                <div class="tab-placeholder">
+                  <i class="fas fa-code"></i>
+                  <span>No files open</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-container">
+              <div id="monacoEditorContainer" class="monaco-editor-wrapper"></div>
+              <div id="editorPlaceholder" class="editor-placeholder">
+                <i class="fas fa-file-code"></i>
+                <h3>Select a file to start editing</h3>
+                <p>Choose any file from the explorer to open it in the editor</p>
+              </div>
+            </div>
+
+            <div class="editor-footer">
+              <div class="footer-left">
+                <span id="editorLanguage" class="status-item"><i class="fas fa-code"></i> Plain Text</span>
+                <span id="editorPosition" class="status-item"><i class="fas fa-location-crosshairs"></i> Ln 1, Col 1</span>
+                <span id="editorEncoding" class="status-item">UTF-8</span>
+              </div>
+              <div class="footer-right">
+                <button id="formatCodeBtn" class="btn btn-ghost btn-xs" type="button">
+                  <i class="fas fa-indent"></i> Format
+                </button>
+                <button id="saveFileBtn" class="btn btn-success btn-sm" type="button" disabled>
+                  <i class="fas fa-floppy-disk"></i> Save & Commit
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="code-preview-panel">
+            <div class="preview-header">
+              <h3><i class="fas fa-eye"></i> Live Preview</h3>
+              <div class="preview-actions">
+                <button id="togglePreviewBtn" class="btn-icon" type="button" title="Refresh Preview"><i class="fas fa-rotate"></i></button>
+                <button id="openPreviewBtn" class="btn-icon" type="button" title="Open in New Tab"><i class="fas fa-arrow-up-right-from-square"></i></button>
+              </div>
+            </div>
+            <iframe id="previewFrame" class="preview-iframe" sandbox="allow-same-origin allow-scripts"></iframe>
+            <div id="previewPlaceholder" class="preview-placeholder">
+              <i class="fas fa-browser"></i>
+              <p>Open an HTML file to see live preview</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: Source Code & Files -->
+      <section id="filesTab" class="tab-panel">
+        <div class="ide-layout">
+          <aside class="file-sidebar card">
+            <div class="section-header">
+              <h2><i class="fas fa-sitemap"></i> Repository Files</h2>
+              <button id="refreshTreeBtn" class="btn btn-ghost btn-sm" type="button" title="Refresh tree"><i class="fas fa-rotate"></i></button>
+            </div>
+            <input id="fileFilterInput" type="search" placeholder="Filter files (e.g. .html, styles.css)..." class="filter-input">
+            <div class="file-actions-row">
+              <button id="newFileBtn" class="btn btn-secondary btn-sm" type="button"><i class="fas fa-file-circle-plus"></i> New File</button>
+              <label class="btn btn-secondary btn-sm upload-label">
+                <i class="fas fa-upload"></i> Upload Asset
+                <input id="uploadAssetInput" type="file" hidden>
+              </label>
+            </div>
+            <div id="fileTreeList" class="file-tree"></div>
+          </aside>
+
+          <div class="code-workspace card">
+            <div class="editor-toolbar">
+              <div>
+                <strong id="activeFilePath">Select a file from the repository tree</strong>
+                <span id="activeFileMeta" class="muted"></span>
+              </div>
+              <div class="editor-toolbar-actions">
+                <button id="deleteFileBtn" class="btn btn-danger btn-sm" type="button" disabled>
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+                <button id="commitFileBtn" class="btn btn-primary btn-sm" type="button" disabled>
+                  <i class="fas fa-cloud-arrow-up"></i> Commit &amp; Deploy
+                </button>
+              </div>
+            </div>
+            <div class="commit-bar">
+              <input id="commitMessageInput" type="text" placeholder="Commit message (e.g. Update hero headline in index.html)">
+            </div>
+            <textarea id="codeEditorArea" class="code-editor" spellcheck="false" placeholder="Open any HTML, CSS, JS, JSON, or workflow file to edit source code remotely..."></textarea>
+            <div id="binaryPreviewBox" class="binary-preview hidden">
+              <p class="muted">Binary or non-text asset selected. You can replace it via <strong>Upload Asset</strong> or delete it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Backups & Deployments -->
+      <section id="backupsTab" class="tab-panel">
+        <div class="panel-grid">
+          <div class="card">
+            <div class="section-header">
+              <h2><i class="fas fa-box-archive"></i> Live Config Snapshots &amp; Restore</h2>
+              <button id="createSnapshotBtn" class="btn btn-secondary btn-sm" type="button">
+                <i class="fas fa-camera"></i> Create Snapshot
+              </button>
+            </div>
+            <div class="backup-tools">
+              <button id="exportBackupBtn" class="btn btn-secondary btn-sm" type="button">
+                <i class="fas fa-download"></i> Export JSON Backup
+              </button>
+              <label class="btn btn-secondary btn-sm upload-label">
+                <i class="fas fa-file-import"></i> Import JSON Backup
+                <input id="importBackupInput" type="file" accept="application/json" hidden>
+              </label>
+            </div>
+            <div id="snapshotsList" class="history-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h2><i class="fas fa-rocket"></i> Git History &amp; Deployments</h2>
+              <div class="inline-actions">
+                <button id="refreshCommitsBtn" class="btn btn-ghost btn-sm" type="button"><i class="fas fa-rotate"></i></button>
+                <button id="triggerDeployBtn" class="btn btn-primary btn-sm" type="button">
+                  <i class="fas fa-play"></i> Trigger Deploy
+                </button>
+              </div>
+            </div>
+            <div id="commitsList" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Site Settings & Audit -->
+      <section id="settingsTab" class="tab-panel">
+        <div class="panel-grid">
+          <div class="card">
+            <h2><i class="fas fa-sliders"></i> Site &amp; Repository Settings</h2>
+            <form id="siteSettingsForm">
+              <div class="form-group">
+                <label for="setSiteName">Site Name</label>
+                <input id="setSiteName" type="text" required>
+              </div>
+              <div class="form-group">
+                <label for="setPublicUrl">Permanent Public URL</label>
+                <input id="setPublicUrl" type="url" placeholder="https://debela-portfolio.pages.dev">
+              </div>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="setRepoOwner">GitHub Owner</label>
+                  <input id="setRepoOwner" type="text" required>
+                </div>
+                <div class="form-group">
+                  <label for="setRepoName">GitHub Repo Name</label>
+                  <input id="setRepoName" type="text" required>
+                </div>
+                <div class="form-group">
+                  <label for="setDefaultBranch">Branch</label>
+                  <input id="setDefaultBranch" type="text" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="setDeployHookUrl">Cloudflare Pages Deploy Hook URL (optional)</label>
+                <input id="setDeployHookUrl" type="url" placeholder="https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/...">
+              </div>
+              <button class="btn btn-primary" type="submit"><i class="fas fa-save"></i> Save Site Settings</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h2><i class="fas fa-clipboard-list"></i> Recent Admin Activity</h2>
+              <button id="refreshAuditBtn" class="btn btn-ghost btn-sm" type="button"><i class="fas fa-rotate"></i></button>
+            </div>
+            <div id="auditLogsList" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Site Modal -->
+  <div id="addSiteModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="section-header">
+        <h2>Add Managed Website</h2>
+        <button id="closeAddSiteBtn" class="btn btn-ghost btn-sm" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+      <form id="addSiteForm">
+        <div class="form-group">
+          <label for="newSiteSlug">Site Slug (lowercase, no spaces)</label>
+          <input id="newSiteSlug" type="text" pattern="[a-z0-9-]+" placeholder="my-blog" required>
+        </div>
+        <div class="form-group">
+          <label for="newSiteName">Display Name</label>
+          <input id="newSiteName" type="text" placeholder="My Developer Blog" required>
+        </div>
+        <div class="form-group">
+          <label for="newSitePublicUrl">Public URL</label>
+          <input id="newSitePublicUrl" type="url" placeholder="https://my-blog.pages.dev">
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="newSiteOwner">GitHub Owner</label>
+            <input id="newSiteOwner" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="newSiteRepo">GitHub Repo</label>
+            <input id="newSiteRepo" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="newSiteBranch">Branch</label>
+            <input id="newSiteBranch" type="text" value="main" required>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Create Managed Site</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="config.js"></script>
+  <script>
+    var require = { paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/editor/editor.main.nls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/editor/editor.main.js"></script>
+  <script src="code-editor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

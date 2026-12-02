@@ -1,0 +1,18 @@
+# Wrangler
+.wrangler/
+worker-configuration.d.ts
+
+# Secrets
+.dev.vars
+*.env
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

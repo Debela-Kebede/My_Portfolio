@@ -1,0 +1,16 @@
+{
+  "name": "remote-website-cms-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute remote_cms_db --local --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute remote_cms_db --remote --file=./schema.sql",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
