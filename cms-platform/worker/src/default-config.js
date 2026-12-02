@@ -24,7 +24,7 @@ export function createDefaultSiteConfig(siteName = "Debela Kebede") {
       email: "debsakiya@gmail.com",
       githubUrl: "https://github.com/Debela-Kebede",
       linkedinUrl: "https://www.linkedin.com/in/debela-kebede-52084b399/",
-      telegramUrl: "https://t.me/NoMoreFT",
+      telegramUrl: "https://t.me/Eternal_Security",
       cvUrl: ""
     },
     hero: {
