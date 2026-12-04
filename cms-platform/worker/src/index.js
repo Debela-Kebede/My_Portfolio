@@ -71,7 +71,7 @@ function buildCorsHeaders(request, env, isPublic) {
     headers["Access-Control-Allow-Credentials"] = "true";
   }
   headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS";
-  headers["Access-Control-Allow-Headers"] = "Content-Type";
+  headers["Access-Control-Allow-Headers"] = "Content-Type, X-GitHub-Token";
   return headers;
 }
 
@@ -196,6 +196,35 @@ function getCookieSettings(requestUrl) {
 }
 
 async function getAuthenticatedSession(request, env) {
+  // Check for token-based authentication first (X-GitHub-Token header)
+  const headerToken = request.headers.get("X-GitHub-Token");
+  if (headerToken) {
+    try {
+      // Verify token with GitHub API
+      const user = await fetchGitHubUser(headerToken);
+      
+      // Check if user is authorized
+      const allowedUser = String(env.ALLOWED_GITHUB_USERNAME || "").trim().toLowerCase();
+      if (allowedUser && user.login.toLowerCase() !== allowedUser) {
+        return null;
+      }
+      
+      // Return session-like object for token-based auth
+      return {
+        id: `token-${Date.now()}`,
+        githubLogin: user.login,
+        githubName: user.name || user.login,
+        avatarUrl: user.avatar_url,
+        expiresAt: null,
+        githubToken: headerToken
+      };
+    } catch (err) {
+      console.error('Token auth failed:', err);
+      return null;
+    }
+  }
+
+  // Fall back to OAuth session-based authentication
   if (!env.SESSION_SECRET) {
     throw new Error("Worker SESSION_SECRET is not configured");
   }

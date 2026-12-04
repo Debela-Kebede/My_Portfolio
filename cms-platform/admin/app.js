@@ -36,13 +36,20 @@
   }
 
   async function api(path, options = {}) {
+    const headers = {
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
+      ...(options.headers || {})
+    };
+    
+    // Add GitHub token if available (for token-based auth)
+    if (state.githubToken) {
+      headers['X-GitHub-Token'] = state.githubToken;
+    }
+    
     const res = await fetch(`${state.apiBaseUrl}${path}`, {
       ...options,
       credentials: "include",
-      headers: {
-        ...(options.body ? { "Content-Type": "application/json" } : {}),
-        ...(options.headers || {})
-      }
+      headers
     });
     const text = await res.text();
     let data = null;
@@ -103,6 +110,26 @@
     bindBackupActions();
     bindSettingsActions();
 
+    // Check for token-based authentication first
+    const token = sessionStorage.getItem('github_token');
+    const userJson = sessionStorage.getItem('github_user');
+    
+    if (token && userJson) {
+      try {
+        // Token-based login: use stored user data
+        state.user = JSON.parse(userJson);
+        state.githubToken = token;
+        renderAuthenticatedShell();
+        await loadSites();
+        return;
+      } catch (err) {
+        console.error('Token auth failed:', err);
+        sessionStorage.removeItem('github_token');
+        sessionStorage.removeItem('github_user');
+      }
+    }
+
+    // Fall back to OAuth-based authentication
     try {
       const auth = await api("/api/auth/me");
       state.user = auth.user;
@@ -119,7 +146,8 @@
     document.getElementById("appView").classList.remove("hidden");
     document.getElementById("userLogin").textContent = state.user.login;
     const avatar = document.getElementById("userAvatar");
-    avatar.src = state.user.avatarUrl || "";
+    // Handle both OAuth format (avatarUrl) and GitHub API format (avatar_url)
+    avatar.src = state.user.avatarUrl || state.user.avatar_url || "";
     avatar.alt = state.user.login;
   }
 

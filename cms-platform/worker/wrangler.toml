@@ -6,7 +6,7 @@ compatibility_date = "2025-02-01"
 # Lock admin access strictly to your GitHub username
 ALLOWED_GITHUB_USERNAME = "Debela-Kebede"
 # Comma-separated allowed origins for the separate Admin web app
-ADMIN_ORIGIN = "http://localhost:8788,https://bb3857fe.portfolio-admin-a03.pages.dev"
+ADMIN_ORIGIN = "http://localhost:8788,https://bb3857fe.portfolio-admin-a03.pages.dev,https://c16a3ffb.portfolio-admin-a03.pages.dev,https://2dbc3eef.portfolio-admin-a03.pages.dev,https://929f28ad.portfolio-admin-a03.pages.dev"
 # Comma-separated allowed origins for public sites ("*" allows any public site to read published config)
 PUBLIC_ORIGINS = "*"
 DEFAULT_SITE_SLUG = "portfolio"
